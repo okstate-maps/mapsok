@@ -34,7 +34,7 @@
     "maplibre-gl": "^4.7.1",
     "match-sorter": "^8.3.0",
     "nanoid": "^6.0.2",
-    "next": "^16.4.4",
+    "next": "16.5.0",
     "openseadragon": "^3.1.0",
     "react": "^19.3.1",
     "react-device-detect": "^2.2.3",
@@ -52,7 +52,7 @@
   },
   "scripts": {
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "gh-pages -d build --nojekyll",
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "dev": "next dev",
     "start": "next dev",

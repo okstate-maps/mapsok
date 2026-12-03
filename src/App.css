@@ -9,7 +9,7 @@ html, body, #root, .App {
   grid-template-areas:
      "header header header"
      "sidebar map map";
-  grid-template-rows: 60px 1fr;
+  grid-template-rows: 80px 1fr;
   grid-template-columns: minmax(250px, 500px) 2fr;
   align-items: stretch;
 
@@ -18,16 +18,29 @@ html, body, #root, .App {
 .App-header {
   text-align: center;
   grid-area: header;
-  background-color: black;
-  color:#ff6600;
+  background-color: white;
   display: flex;
   justify-content: center;
   align-items: center;
-}
 
+  color:rgb(67, 67, 67);
+  background-image: url('./bg-pistol-pete.png');
+  background-size: 30%;
+  background-position: center 50%;
+  background-repeat: no-repeat;
+  object-fit: contain;
+}
+ .App-header h1 {
+  font-family: Fjalla One;
+  font-size:44px;
+ }
+
+.App-logo {
+  max-height:60px;
+  max-width:fit-content;
+}
 .App-map {
   grid-area: map;
-  background-color: green;
   height: 100%;
 }
 

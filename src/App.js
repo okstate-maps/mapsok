@@ -1,6 +1,7 @@
 'use client';
 
 import React, { memo, useCallback, useEffect, useState } from 'react';
+import Image from 'next/image';
 //import {css, jsx} from '@emotion/react';
 import BounceLoader from 'react-spinners/BounceLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,6 +14,7 @@ import MapView from './MapView';
 import Sidebar from './Sidebar';
 import {findWithAttr} from './Util';
 import { GeojsonContext } from './Contexts';
+import Logo from './OSULogo.png';
 import * as geojson from './data_mcc_okmaps.json';
 
 
@@ -169,10 +171,9 @@ function App() {
         />
 
         <header className="App-header">
+          <Image className="App-logo" src={Logo} alt="Logo" />
           <h1>
-            <FontAwesomeIcon icon={faMap} size="xl"/>
             &nbsp;&nbsp;&nbsp;mapsOK&nbsp;&nbsp;&nbsp;
-            <FontAwesomeIcon icon={faMap} size="xl"/>
           </h1>
         </header>
 

@@ -7,6 +7,23 @@ import { Vault } from '@iiif/helpers/vault';
 import Config from './Config';
 
 
+export function iiifConstructMaxSizeUrl (manifest_url) {
+  return manifest_url.replace("manifest.json","full/7000,/0/default.jpg");
+}
+
+//https://cdm17279.contentdm.oclc.org/iiif/2/OKMaps:5794/manifest.json
+
+//use api to check for existing georef
+//https://api.allmaps.org/maps?iiif_url={props.iiifContent}
+
+export function iiifCheckForGeoref (manifest_url) {
+  const api_url = "https://editor.allmaps.org/images?url=" + manifest_url;
+  axios.get(api_url).then((response) => {
+    console.log("IIIF::georef::response::", response);
+  })
+}
+
+
 export function iiifConstructManifestUrl (contentdm_number, cdm_collection) {
   const cdm_num = contentdm_number;
   const cdm_coll = cdm_collection;

@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import ReactModal from 'react-modal';
 import ClipLoader from 'react-spinners/SyncLoader';
-import { iiifConstructManifestUrl, iiifRequestManifest } from './IIIF';
+import {iiifCheckForGeoref, iiifConstructManifestUrl, iiifRequestManifest, iiifConstructMaxSizeUrl } from './IIIF';
 import Viewer from "@nulib/clover";
 import * as Clover from "@nulib/clover";
 import "@nulib/clover/styles.css";
@@ -15,15 +15,21 @@ const spinnerCss = {
   zIndex: "1000000",
   padding: "10px"
 };
+
+
+//{condition ? <TrueComponent /> : <FalseComponent />}
+      
 function MyLayout(props) {
   return (
     <Clover.Root {...props}>
       <Clover.Label as="h2" />
+      <Clover.Annotations/>
       <Clover.Body />
-      <Clover.Panel>
-        <Clover.Download/>
-      </Clover.Panel>
-
+      <a download href={iiifConstructMaxSizeUrl(props.iiifContent)} target="_blank" rel="noopener noreferrer">Download Full Size</a>
+      <br/>
+      <a href={'https://open.allmaps.org/?url='+props.iiifContent} target="_blank" rel="noopener noreferrer">Georeference in AllMaps</a>
+        
+      <Clover.Panel/>
     </Clover.Root>
   );
 }
