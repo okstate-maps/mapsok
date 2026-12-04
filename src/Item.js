@@ -2,12 +2,37 @@ import React, { memo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faThumbtack, faCheckSquare } from '@fortawesome/free-solid-svg-icons';
 import { faSquare } from '@fortawesome/free-regular-svg-icons';
-import CircleLoader from 'react-spinners/CircleLoader';
 import Config from './Config';
 import { nanoid } from 'nanoid';
 
+function Thumbnail({ url, alt }) {
+  const [status, setStatus] = useState('loading');
+
+  return (
+    <div
+      className={`thumbnail-background${status === 'loading' ? ' is-loading' : ''}${status === 'error' ? ' has-error' : ''}`}
+      aria-busy={status === 'loading'}
+    >
+      {status === 'error' ? (
+        <span className="thumbnail-error">Thumbnail unavailable</span>
+      ) : (
+        <img
+          className={`feature-thumbnail${status === 'loaded' ? ' is-loaded' : ''}`}
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('error')}
+          loading="lazy"
+          decoding="async"
+          width="150"
+          height="110"
+          alt={alt}
+          src={url}
+        />
+      )}
+    </div>
+  );
+}
+
 export const Item = memo(function Item(props) {
-  const [thumbnailLoading, setThumbnailLoading] = useState(true);
   const [, setPinning] = useState(false);
 
   function openModal() {
@@ -34,14 +59,6 @@ export const Item = memo(function Item(props) {
 
   function onMouseLeave() {
     props.onItemMouseOut();
-  }
-
-  function onThumbnailLoad() {
-    setThumbnailLoading(false);
-  }
-
-  function onThumbnailError() {
-    setThumbnailLoading(false);
   }
 
   const contentdm_number = props.featureProps["cdmn"];
@@ -75,16 +92,10 @@ export const Item = memo(function Item(props) {
               <div className="item-date-wrapper">
                 <p>{props.featureProps["original date"]}</p>
               </div>
-                <div className="thumbnail-background">
-                  <CircleLoader color={'#ff6600'} loading={thumbnailLoading}/>
-                  <img className="feature-thumbnail"
-                      onLoad={onThumbnailLoad}
-                      onError={onThumbnailError}
-                      loading="lazy"
-                      alt={"thumbnail image for " + props.featureProps.title}
-                      src={thumbnail_url}
-                    />
-                </div>
+                <Thumbnail
+                  url={thumbnail_url}
+                  alt={"thumbnail image for " + props.featureProps.title}
+                />
             </div>
           </button>
   );
@@ -92,7 +103,6 @@ export const Item = memo(function Item(props) {
 
 
 export const PinnedItem = memo(function PinnedItem(props) {
-  const [thumbnailLoading, setThumbnailLoading] = useState(true);
   const [is_bouncing, setIsBouncing] = useState(false);
 
   function openModal() {
@@ -112,10 +122,6 @@ export const PinnedItem = memo(function PinnedItem(props) {
 
   function onMouseLeave() {
     setIsBouncing(false);
-  }
-
-  function onThumbnailLoad() {
-    setThumbnailLoading(false);
   }
 
   const contentdm_number = props.featureProps["cdmn"];
@@ -149,15 +155,10 @@ export const PinnedItem = memo(function PinnedItem(props) {
                       props.featureProps.title.slice(0,75) +
                       "...": props.featureProps.title}</p>
                 <p>{props.featureProps.date}</p>
-                <div className="thumbnail-background">
-                  <CircleLoader color={'#ff6600'}
-                                loading={thumbnailLoading}/>
-                  <img className="feature-thumbnail"
-                      onLoad={onThumbnailLoad}
-                      alt={"thumbnail image for " + props.featureProps.title}
-                      src={thumbnail_url}
-                    />
-                </div>
+                <Thumbnail
+                  url={thumbnail_url}
+                  alt={"thumbnail image for " + props.featureProps.title}
+                />
             </div>
           </button>
   );
