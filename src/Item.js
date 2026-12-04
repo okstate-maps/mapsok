@@ -68,8 +68,13 @@ export const Item = memo(function Item(props) {
                      </label>
             </div>
             <div onClick={openModal} className="modal-trigger-wrapper">
+              <div className="item-title-wrapper">
                 <p className="item-title-long">{props.featureProps.title.length >= 75 ? props.featureProps.title.slice(0,75)+ "...": props.featureProps.title}</p>
                 <p className="item-title-short">{props.featureProps.title.length >= 25 ? props.featureProps.title.slice(0,25)+ "...": props.featureProps.title}</p>
+              </div>
+              <div className="item-date-wrapper">
+                <p>{props.featureProps["original date"]}</p>
+              </div>
                 <div className="thumbnail-background">
                   <CircleLoader color={'#ff6600'} loading={thumbnailLoading}/>
                   <img className="feature-thumbnail"
@@ -143,6 +148,7 @@ export const PinnedItem = memo(function PinnedItem(props) {
                 <p>{props.featureProps.title.length >= 75 ?
                       props.featureProps.title.slice(0,75) +
                       "...": props.featureProps.title}</p>
+                <p>{props.featureProps.date}</p>
                 <div className="thumbnail-background">
                   <CircleLoader color={'#ff6600'}
                                 loading={thumbnailLoading}/>
