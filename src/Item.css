@@ -1,7 +1,7 @@
 .flexlist.item {
   flex-direction: row;
   min-width: 300px;
-  max-width: 500px;
+  max-width: 450px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,7 +14,7 @@
   flex-direction: row;
   background-color: #ffe3c6;
   min-width: 300px;
-  max-width: 500px;
+  max-width: 450px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -38,9 +38,17 @@ div.pin-item-wrapper label, div.unpin-item-wrapper label  {
 div.modal-trigger-wrapper {
   display:flex;
   flex-grow: 1;
-  flex-basis:100px;
+  flex-basis:150px;
   align-items: center;
   justify-content: space-between;
+}
+
+div.item-title-wrapper {
+  width:150px;
+}
+
+div.item-date-wrapper {
+  width:50px;
 }
 
 
@@ -48,7 +56,7 @@ button.pinned-item > div.modal-trigger-wrapper > p {
   font-size: 0.8rem;
 }
 
-div.modal-trigger-wrapper > p {
+div.modal-trigger-wrapper > div {
   padding-left: 13px;
   padding-right: 7px;
   min-width:50px;
@@ -125,7 +133,6 @@ img {
   font-size:0;
 }
 
-
 .item p.item-title-long {
   display: block;
 }
@@ -155,9 +162,10 @@ img {
   .flexlist.item {
     height: 150px;
     min-width: 100px;
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     margin: 5px 10px; 
     flex-direction: column;
+    text-align: center;
   }
   .flexlist.item p {
     margin: 5px;
